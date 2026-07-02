@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Site</title>
+<style>
+  :root{
+    --border-color:#000;
+    --text-color:#fff;
+  }
+  html, body{
+    height:100%;
+    margin:0;
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  body{
+    background: url('sasuko.gif') center center / cover no-repeat fixed;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+  }
+  .social-row{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    justify-content:center;
+    align-items:center;
+    width:min(320px, 90vw);
+  }
+  .content-box{
+    position:relative;
+    width:100%;
+    height:60px;
+    border: 3px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 16px;
+    background: rgba(0,0,0,0.55);
+    display:flex;
+    align-items:center;
+  }
+  .content-box a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    width:100%;
+    color: var(--text-color);
+    text-decoration:none;
+    font-size: 1rem;
+    font-weight:600;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  }
+  .content-box a:hover{
+    text-decoration: underline;
+  }
+  .content-box svg.icon{
+    width:26px;
+    height:26px;
+    flex-shrink:0;
+    fill:#fff;
+  }
+  /* SVG scanner overlay traces the border, sweeping back and forth */
+  .border-scanner{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:visible;
+  }
+  .border-scanner rect{
+    fill:none;
+    stroke:#fff;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #fff);
+    stroke-dasharray: 18 82; /* bright segment length, gap length (out of 100) */
+    animation: sweep 3.5s ease-in-out infinite;
+  }
+  @keyframes sweep{
+    0%   { stroke-dashoffset: 0; }
+    50%  { stroke-dashoffset: -100; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .border-scanner rect{ animation: none; }
+  }
+</style>
+</head>
+<body>
+
+
+<audio id="bgMusic" loop>
+    <!-- PUT YOUR SOUND HERE -->
+    <source src="worry.mp3" type="audio/mpeg">
+</audio>
+
+  <div class="social-row">
+
+    <!-- Facebook -->
+    <div class="content-box social-box">
+      <svg class="border-scanner"><rect pathLength="100" stroke-width="3" rx="10" ry="10"></rect></svg>
+      <a href="https://www.facebook.com/profile.php?id=61583604793714" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+        Facebook
+      </a>
+    </div>
+
+    <!-- Instagram -->
+    <div class="content-box social-box">
+      <svg class="border-scanner"><rect pathLength="100" stroke-width="3" rx="10" ry="10"></rect></svg>
+      <a href="https://www.instagram.com/hie4ra/" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2c2.7 0 3.1 0 4.1.1 1.1 0 1.8.2 2.4.5.6.2 1.1.6 1.6 1.1.5.5.8.9 1.1 1.6.2.6.4 1.3.5 2.4.1 1 .1 1.4.1 4.1s0 3.1-.1 4.1c0 1.1-.2 1.8-.5 2.4-.2.6-.6 1.1-1.1 1.6-.5.5-.9.8-1.6 1.1-.6.2-1.3.4-2.4.5-1 .1-1.4.1-4.1.1s-3.1 0-4.1-.1c-1.1 0-1.8-.2-2.4-.5-.6-.2-1.1-.6-1.6-1.1-.5-.5-.8-.9-1.1-1.6-.2-.6-.4-1.3-.5-2.4C2 15.1 2 14.7 2 12s0-3.1.1-4.1c0-1.1.2-1.8.5-2.4.2-.6.6-1.1 1.1-1.6.5-.5.9-.8 1.6-1.1.6-.2 1.3-.4 2.4-.5C8.9 2 9.3 2 12 2zm0 1.8c-2.6 0-3 0-4 .1-.9 0-1.4.2-1.8.3-.4.2-.8.4-1.1.7-.3.3-.5.7-.7 1.1-.1.4-.3.9-.3 1.8-.1 1-.1 1.4-.1 4s0 3 .1 4c0 .9.2 1.4.3 1.8.2.4.4.8.7 1.1.3.3.7.5 1.1.7.4.1.9.3 1.8.3 1 .1 1.4.1 4 .1s3 0 4-.1c.9 0 1.4-.2 1.8-.3.4-.2.8-.4 1.1-.7.3-.3.5-.7.7-1.1.1-.4.3-.9.3-1.8.1-1 .1-1.4.1-4s0-3-.1-4c0-.9-.2-1.4-.3-1.8-.2-.4-.4-.8-.7-1.1-.3-.3-.7-.5-1.1-.7-.4-.1-.9-.3-1.8-.3-1-.1-1.4-.1-4-.1zm0 3.5a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zm0 1.8a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8zm5-1.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0z"/></svg>
+        Instagram
+      </a>
+    </div>
+
+    <!-- TikTok -->
+    <div class="content-box social-box">
+      <svg class="border-scanner"><rect pathLength="100" stroke-width="3" rx="10" ry="10"></rect></svg>
+      <a href="https://www.tiktok.com/@sweeetcorn33" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.7a2.8 2.8 0 1 1-2-2.7v-3.3a6.1 6.1 0 1 0 5.2 6V9.1a7.9 7.9 0 0 0 4.6 1.5V7.4a4.6 4.6 0 0 1-4.6-4.6V2z"/></svg>
+        TikTok
+      </a>
+    </div>
+
+    <!-- YouTube -->
+    <div class="content-box social-box">
+      <svg class="border-scanner"><rect pathLength="100" stroke-width="3" rx="10" ry="10"></rect></svg>
+      <a href="https://www.youtube.com/@FruityPineTV" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M22 12s0-3.2-.4-4.7a3 3 0 0 0-2.1-2.1C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.5.4A3 3 0 0 0 2.4 7.3C2 8.8 2 12 2 12s0 3.2.4 4.7a3 3 0 0 0 2.1 2.1c1.6.4 7.5.4 7.5.4s5.9 0 7.5-.4a3 3 0 0 0 2.1-2.1C22 15.2 22 12 22 12zM10 15.3V8.7l6 3.3-6 3.3z"/></svg>
+        YouTube
+      </a>
+    </div>
+
+    <!-- X / Twitter -->
+    <div class="content-box social-box">
+      <svg class="border-scanner"><rect pathLength="100" stroke-width="3" rx="10" ry="10"></rect></svg>
+      <a href="https://x.com/yourusername" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.3L23.3 22h-6.7l-5.2-6.8L5.4 22H2.3l7.7-8.9L1 2h6.9l4.7 6.2L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg>
+        X (Twitter)
+      </a>
+    </div>
+
+  </div>
+
+<script>
+  // Keep each box's SVG rect matched exactly to its real pixel size,
+  // so the border-tracing stroke stays uniform on every edge.
+  function sizeScanners(){
+    document.querySelectorAll('.social-box').forEach(box => {
+      const svg = box.querySelector('.border-scanner');
+      const rect = svg.querySelector('rect');
+      const w = box.clientWidth;
+      const h = box.clientHeight;
+      const inset = 2; // keep stroke centered on the visible border
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      rect.setAttribute('x', inset);
+      rect.setAttribute('y', inset);
+      rect.setAttribute('width', w - inset * 2);
+      rect.setAttribute('height', h - inset * 2);
+    });
+  }
+  window.addEventListener('load', sizeScanners);
+  window.addEventListener('resize', sizeScanners);
+
+function sizeScanners(){
+    // your existing code
+  }
+
+  window.addEventListener('load', sizeScanners);
+  window.addEventListener('resize', sizeScanners);
+
+  // Background music
+  const music = document.getElementById("bgMusic");
+
+  document.addEventListener("click", function () {
+      music.play();
+  }, { once: true });
+</script>
+</body>
+</html>
